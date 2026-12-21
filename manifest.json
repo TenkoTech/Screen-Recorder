@@ -1,0 +1,69 @@
+{
+  "id": "tenko.panel.recordings",
+  "name": "Recording library layouts",
+  "version": "0.3.2",
+  "description": "Arrange Screen Recorder. Choose the order of the Record tab's blocks, hide the overlay, capture or saved block and pick the tab that comes first. Show saved recordings as cards or rows with the details you choose, in folders by day or file type, and open them in the panel or the video popup. Tenko records, keeps every recording and runs every control.",
+  "runtime": "wasm",
+  "component": "plugin.component.wasm",
+  "minApiVersion": "1.0.0",
+  "capabilities": {},
+  "contributes": {
+    "panelLayout": {
+      "widget": "tools",
+      "surface": "recordings"
+    },
+    "widgets": [
+      {
+        "id": "tools",
+        "label": "Recording library layouts",
+        "icon": "layout",
+        "menus": [
+          "panel"
+        ],
+        "formFactors": [
+          "desktop"
+        ]
+      }
+    ],
+    "settings": {
+      "fields": [
+        {
+          "id": "layout",
+          "type": "select",
+          "label": "Layout",
+          "default": "recent",
+          "options": [
+            {
+              "value": "recent",
+              "label": "Recent captures"
+            },
+            {
+              "value": "inspect",
+              "label": "Large recordings"
+            },
+            {
+              "value": "story",
+              "label": "Chronological"
+            }
+          ]
+        }
+      ]
+    },
+    "orchestration": {
+      "intent": "screen-recorder",
+      "description": "Find screen recording controls, capture options and the recording library.",
+      "keywords": [
+        "screen recorder",
+        "screen recording",
+        "record screen",
+        "recording library",
+        "screen capture video"
+      ],
+      "domains": [
+        "navigation",
+        "vault",
+        "settings"
+      ]
+    }
+  }
+}
